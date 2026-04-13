@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureSeas — Sailing Tracker & Logbook</title>
+  <meta name="description" content="The all-in-one sailing companion. Track journeys, plan routes with wind forecasts, manage your boats, and stay safe on the water.">
+  <link rel="icon" type="image/png" href="icon.png">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #1a1a2e;
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    /* --- HERO --- */
+    .hero {
+      background: linear-gradient(135deg, #0066CC 0%, #004999 50%, #002d5e 100%);
+      color: #fff;
+      text-align: center;
+      padding: 80px 20px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 1200 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 30 Q150 0 300 30 Q450 60 600 30 Q750 0 900 30 Q1050 60 1200 30 L1200 60 L0 60Z' fill='%23ffffff'/%3E%3C/svg%3E");
+      background-size: cover;
+    }
+
+    .hero-logo {
+      width: 120px;
+      height: 120px;
+      border-radius: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+    }
+
+    .hero .tagline {
+      font-size: 20px;
+      opacity: 0.9;
+      font-weight: 400;
+      margin-bottom: 30px;
+    }
+
+    .hero .cta-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+
+    .btn-primary {
+      background: #fff;
+      color: #0066CC;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    /* --- FEATURES --- */
+    .features {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 80px 20px;
+    }
+
+    .features h2 {
+      text-align: center;
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 50px;
+      color: #1a1a2e;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .feature-card {
+      padding: 30px;
+      border-radius: 16px;
+      background: #f8f9fa;
+      transition: transform 0.2s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .feature-icon {
+      font-size: 36px;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #0066CC;
+    }
+
+    .feature-card p {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    /* --- SAFETY HIGHLIGHT --- */
+    .safety-section {
+      background: linear-gradient(135deg, #CC3333 0%, #991111 100%);
+      color: #fff;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .safety-section h2 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .safety-section p {
+      font-size: 18px;
+      max-width: 650px;
+      margin: 0 auto;
+      opacity: 0.9;
+      line-height: 1.7;
+    }
+
+    /* --- PRIVACY BANNER --- */
+    .privacy-section {
+      background: #f0f4f8;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .privacy-section h2 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .privacy-section p {
+      font-size: 16px;
+      color: #555;
+      max-width: 600px;
+      margin: 0 auto 20px;
+    }
+
+    .privacy-section a {
+      color: #0066CC;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .privacy-section a:hover {
+      text-decoration: underline;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #888;
+      font-size: 14px;
+    }
+
+    footer a {
+      color: #0066CC;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 32px; }
+      .hero .tagline { font-size: 17px; }
+      .features h2 { font-size: 26px; }
+      .safety-section h2 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img src="icon.png" alt="SecureSeas Logo" class="hero-logo">
+    <h1>SecureSeas</h1>
+    <p class="tagline">The all-in-one sailing companion</p>
+    <div class="cta-buttons">
+      <a href="#" class="btn btn-primary">Download on the App Store</a>
+      <a href="#features" class="btn btn-secondary">Learn More</a>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <h2>Everything a sailor needs in one app</h2>
+    <div class="feature-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon">📍</div>
+        <h3>Track Your Journeys</h3>
+        <p>GPS tracking that works in the background. See distance, speed, and duration in real time. View your route on standard, satellite, or NOAA nautical charts.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🗺️</div>
+        <h3>Plan Your Routes</h3>
+        <p>Drop waypoints and get smart ETAs based on real wind forecasts, point of sail, and hull speed physics. Shift departure times to compare conditions.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📓</div>
+        <h3>Digital Logbook</h3>
+        <p>Every journey saves as a complete entry — sea state, visibility, crew, wind conditions, motoring hours, and your notes. Build your sailing history.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">⛵</div>
+        <h3>Manage Your Boats</h3>
+        <p>Track multiple boats with registration, insurance, engine type, and running engine hours. Motoring time auto-updates after every journey.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔧</div>
+        <h3>Maintenance Tracking</h3>
+        <p>Set reminders based on engine hours or time. Get alerted when oil changes, haulouts, and more are due. Mark done and it logs automatically.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3>Find Marinas</h3>
+        <p>Search nearby marinas and harbors or find them by destination city. Plan routes from marina to marina with distance calculations.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SAFETY -->
+  <section class="safety-section">
+    <h2>Safety First</h2>
+    <p>One-tap Man Overboard drops a GPS pin and shows live distance back to the person. Call the Coast Guard instantly. File float plans and share them with emergency contacts. Run the pre-departure checklist before every trip.</p>
+  </section>
+
+  <!-- PRIVACY -->
+  <section class="privacy-section">
+    <h2>Your Data Stays Yours</h2>
+    <p>Everything is stored locally on your device. No accounts, no cloud, no tracking, no ads. Your sailing data never leaves your phone.</p>
+    <a href="/privacy">Read our Privacy Policy</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-links">
+      <a href="/privacy">Privacy Policy</a>
+      <a href="mailto:support@secureseas.io">Contact</a>
+    </div>
+    <p>&copy; 2026 SecureSeas. Built in Hawaii.</p>
+  </footer>
+
+</body>
+</html>
